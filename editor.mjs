@@ -70,7 +70,7 @@ export function createEditor(api){
   function mount(){
     prepareRecords(api.data());
     if(Object.keys(permission).some(can)){
-      const target=document.querySelector('.page-head>.actions');
+      const target=document.querySelector('.page-head>.actions,.hero-actions');
       if(target&&!target.querySelector('[data-edit="trash"]'))target.insertAdjacentHTML('beforeend',action(`المحذوفات (${api.data().trash.filter(e=>can(e.key.kind)).length})`,'trash',{}));
     }
   }
