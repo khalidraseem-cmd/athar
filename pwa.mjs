@@ -89,12 +89,13 @@ document.addEventListener('click',async event=>{
 });
 
 if('serviceWorker' in navigator && window.isSecureContext){
-  window.addEventListener('load',async()=>{
+  // التسجيل فورًا (وليس عند load) لأن التطبيق قد ينتظر تسجيل الدخول قبل اكتمال التحميل.
+  (async()=>{
     try{
       registration=await navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'});
       if(registration.waiting)showUpdate();
       registration.addEventListener('updatefound',()=>{const worker=registration.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)showUpdate();});});
       navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshOnChange){refreshOnChange=false;location.reload();}});
     }catch{ /* Installation instructions remain available in browsers without service worker support. */ }
-  },{once:true});
+  })();
 }

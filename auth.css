@@ -48,3 +48,5 @@ html[data-theme=dark] .activity-row.unread{background:#163229;border-color:#2458
 html[data-theme=dark] .task-card{background:#16242b}
 html[data-theme=dark] .my-tasks-strip{background:#163229;border-color:#24584a}
 @media (max-width:640px){.task-card{flex-wrap:wrap}.task-actions{width:100%;justify-content:flex-end}}
+.cloud-banner [data-sync=offline]{color:#9a6512}
+.cloud-banner [data-sync=offline]::before{background:#d39a2b}

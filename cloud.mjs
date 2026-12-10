@@ -5,6 +5,10 @@ import {SUPABASE_URL,SUPABASE_KEY} from './config.mjs';
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let sb=null, session=null, ws=null, version=0, member=null, channel=null;
+let offline=false;
+export const isOffline=()=>offline;
+const SNAP='athar-offline-snapshot';
+function snapshot(extra){try{const old=JSON.parse(localStorage.getItem(SNAP)||'{}');localStorage.setItem(SNAP,JSON.stringify({...old,...extra,at:new Date().toISOString()}));}catch{}}
 let saving=Promise.resolve(), pending=0, status='synced', onRemote=()=>{}, onStatus=()=>{};
 
 export const enabled=()=>Boolean(SUPABASE_URL&&SUPABASE_KEY);
@@ -87,7 +91,17 @@ function setupScreen(){
 }
 
 // يبدأ الجلسة ويعيد بيانات مساحة العمل. makeData(company,demo) تبني بيانات مساحة جديدة.
-export async function start({makeData,remote,statusChange}){
+export async function start(opts){
+  try{return await startOnline(opts);}
+  catch(e){
+    // بدون إنترنت: نعرض آخر نسخة محفوظة على هذا الجهاز للاطلاع فقط.
+    const snap=JSON.parse(localStorage.getItem(SNAP)||'null');
+    const network=!navigator.onLine||/fetch|network|Failed to load|Load failed|تعذّر تحميل مكتبة/i.test(String(e?.message||e));
+    if(network&&snap?.data){offline=true;ws=snap.ws;member={id:snap.ws,role:snap.role,project_id:snap.projectId};status='offline';return {data:snap.data,role:snap.role,projectId:snap.projectId,email:snap.email,name:snap.name,workspaces:[member],offline:true,savedAt:snap.at};}
+    throw e;
+  }
+}
+async function startOnline({makeData,remote,statusChange}){
   onRemote=remote||onRemote;onStatus=statusChange||onStatus;
   await client();
   ({data:{session}}=await sb.auth.getSession());
@@ -109,6 +123,7 @@ export async function start({makeData,remote,statusChange}){
   member=list.find(w=>w.id===saved)||list[0];ws=member.id;localStorage.setItem('athar-active-workspace',ws);
   const data=await fetchData();
   subscribe();
+  snapshot({ws,role:member.role,projectId:member.project_id,email:session.user.email,name:session.user.user_metadata?.name||'',data});
   return {data,role:member.role,projectId:member.project_id,email:session.user.email,name:session.user.user_metadata?.name||'',workspaces:list};
 }
 
@@ -122,20 +137,20 @@ function subscribe(){
   if(member.role==='المالك')return;
   channel=sb.channel('ws-'+ws).on('postgres_changes',{event:'UPDATE',schema:'public',table:'workspaces',filter:'id=eq.'+ws},async payload=>{
     if(pending||payload.new.version<=version)return;
-    const d=await fetchData();onRemote(d,'تم تحديث البيانات من عضو آخر في الفريق.');
+    const d=await fetchData();snapshot({data:d});onRemote(d,'تم تحديث البيانات من عضو آخر في الفريق.');
   }).subscribe();
 }
 
 // يحفظ نسخة من البيانات بالترتيب. عند تعارض الإصدارات يعيد تحميل أحدث نسخة من الخادم.
 export function save(data){
-  if(!ws||member?.role==='المالك')return;
-  const snapshot=structuredClone(data);pending++;setStatus('saving');
+  if(!ws||member?.role==='المالك'||offline)return;
+  const snapshot_data=structuredClone(data);pending++;setStatus('saving');
   saving=saving.then(async()=>{
-    const {data:v,error}=await sb.rpc('save_workspace',{ws,ws_data:snapshot,expected_version:version});
+    const {data:v,error}=await sb.rpc('save_workspace',{ws,ws_data:snapshot_data,expected_version:version});
     if(error){
       if(/version_conflict/.test(error.message)){const d=await fetchData();onRemote(d,'عدّل عضو آخر البيانات في نفس الوقت، فحُمّلت أحدث نسخة. راجع تعديلك وأعده إن لزم.');}
       else throw error;
-    }else version=v;
+    }else{version=v;snapshot({data:snapshot_data});}
   }).then(()=>{pending--;setStatus(pending?'saving':'synced');},e=>{pending--;setStatus('error');console.error(e);onRemote(null,'تعذّر الحفظ على الخادم: '+translateError(e));});
 }
 
@@ -155,7 +170,7 @@ export async function syncTeam(team){
   for(const i of invites)if(!wanted.has(i.email.toLowerCase()))await sb.from('workspace_invites').delete().eq('id',i.id);
 }
 
-export async function signOut(){await sb?.auth.signOut();localStorage.removeItem('athar-active-workspace');location.reload();}
+export async function signOut(){await sb?.auth.signOut();localStorage.removeItem('athar-active-workspace');localStorage.removeItem(SNAP);location.reload();}
 
 // ===== تخزين الملفات على السحابة (صور الموقع والمخططات) =====
 const BUCKET='athar-files';
