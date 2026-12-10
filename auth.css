@@ -176,3 +176,4 @@ html[data-theme=dark] .ob-ring{background:conic-gradient(var(--green) calc(var(-
 @media(max-height:980px){.sidebar-bottom{display:none}}
 html[data-theme=dark] .hero .btn.gold{background:var(--sand);border-color:var(--sand);color:#1d2a2e}
 html[data-theme=dark] .hero .btn.ghost{background:#ffffff12;border-color:#ffffff30;color:#fff}
+.hero-actions .btn:not(.gold){background:#ffffff12;border-color:#ffffff30;color:#fff}html[data-theme=dark] .hero-actions .btn:not(.gold){background:#ffffff12;border-color:#ffffff30;color:#fff}

@@ -33,8 +33,9 @@ export function createEditor(api){
     showModal(existing?'تعديل تحديث الموقع':'إضافة صور وتحديث',projectOptions(pid)+phaseOptions(pid,existing?.phaseId||initialPhase)+field('عنوان التحديث','title','text',existing?.title||'',true,'',true)+field('تاريخ الزيارة','date','date',existing?.date||today(),true,`max="${today()}"`)+selectField('نوع التحديث','weather',['تقدم أعمال','ملاحظة جودة','عائق بالموقع','استلام أعمال'],existing?.weather||'تقدم أعمال')+textarea('ماذا حدث في الموقع؟','text',existing?.text||'',true)+(retained?`<div class="field full"><p>أزل علامة الاحتفاظ لحذف الصورة عند الحفظ.</p><div class="photo-grid">${retained}</div></div>`:'')+field('صور التنفيذ (اختياري)','photos','file','',false,'accept="image/jpeg,image/png,image/webp" multiple',true)+'<div class="field full"><small>حتى 6 صور لكل تحديث، بحد أقصى 5 ميجابايت للصورة. تُضغط الصور وتُحفظ على هذا الجهاز فقط.</small><div class="photo-grid" id="new-photo-preview"></div><p class="small muted" id="photo-status" role="status"></p></div>','edit-note',JSON.stringify(editKey||key('note','',pid)),'حفظ تحديث الموقع');
     pendingPhotos.set(document.querySelector('#dialog-form'),{photos:[],loading:false,sequence:0});
   }
+  function invoiceLocked(k,r){const d=api.data();if(k.kind==='claim'&&r?.invoice)return 'صدرت فاتورة ضريبية لهذا المستخلص، فلا يمكن تعديله أو حذفه. التصحيح يكون بإشعار دائن أو مستخلص جديد.';if(k.kind==='project'&&d.claims.some(c=>c.projectId===r?.id&&c.invoice))return 'هذا المشروع له فواتير ضريبية صادرة، فلا يمكن حذفه.';return '';}
   function showEdit(k){
-    const {record:r}=allowed(k);let html='';
+    const {record:r}=allowed(k);let html='';{const lock=invoiceLocked(k,r);if(lock){toast(lock);return;}}
     if(k.kind==='note'){showNoteForm('',k);return;}
     if(k.kind==='building')html=field('اسم المبنى','name','text',r.name)+field('عدد الأدوار','floors','number',r.floors,true,'step="1" min="1" max="200"');
     if(k.kind==='design')html=projectOptions(r.projectId)+field('عنوان المخطط','title','text',r.title,true,'',true)+selectField('التخصص','discipline',['معماري','إنشائي','كهرباء','ميكانيكا','تصميم داخلي'],r.discipline)+field('المسؤول','assignee','text',r.assignee)+textarea('ملاحظات المراجعة','comment',r.comment);
@@ -46,7 +47,7 @@ export function createEditor(api){
     if(html)showModal('تعديل السجل',html,'edit-record',JSON.stringify(k),'حفظ التعديلات');
   }
   function showDelete(k){
-    const {record:r}=allowed(k);let detail='سيُنقل السجل إلى المحذوفات ويمكن استرجاعه لاحقًا.';
+    const {record:r}=allowed(k);{const lock=invoiceLocked(k,r);if(lock){toast(lock);return;}}let detail='سيُنقل السجل إلى المحذوفات ويمكن استرجاعه لاحقًا.';
     if(k.kind==='project'){const d=api.data();detail=`سيُنقل المشروع مع مبانيه ومراحله وصوره، والعقود والمستخلصات والمخططات والمهام المرتبطة به. (${d.contracts.filter(c=>c.projectId===r.id).length} عقود، ${d.claims.filter(c=>c.projectId===r.id).length} مستخلصات)`;}
     if(k.kind==='contract')detail='سيُنقل العقد مع إضافاته وجدول دفعاته وسجل سداده. ستتغير المؤشرات المالية المعروضة.';
     if(k.kind==='claim')detail='سيُنقل المستخلص مع سجل تحصيله. ستتغير المؤشرات المالية المعروضة.';
@@ -69,7 +70,7 @@ export function createEditor(api){
   function mount(){
     prepareRecords(api.data());
     if(Object.keys(permission).some(can)){
-      const target=document.querySelector('.page-head>.actions');
+      const target=document.querySelector('.page-head>.actions,.hero-actions');
       if(target&&!target.querySelector('[data-edit="trash"]'))target.insertAdjacentHTML('beforeend',action(`المحذوفات (${api.data().trash.filter(e=>can(e.key.kind)).length})`,'trash',{}));
     }
   }
