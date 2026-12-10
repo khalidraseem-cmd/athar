@@ -1,5 +1,10 @@
 // ترجمة واجهة الإضافات الجديدة في أثر (جانت، أوامر التغيير، الفوترة، المهام، السحابة، واتساب).
 export const atharMessages=Object.fromEntries(`
+صدرت فاتورة ضريبية لهذا المستخلص، فلا يمكن تعديله أو حذفه. التصحيح يكون بإشعار دائن أو مستخلص جديد.|A tax invoice was issued for this claim, so it cannot be edited or deleted. Corrections require a credit note or a new claim.
+هذا المشروع له فواتير ضريبية صادرة، فلا يمكن حذفه.|This project has issued tax invoices, so it cannot be deleted.
+لا يمكن تعديل أو حذف مستخلص صدرت له فاتورة ضريبية.|A claim with an issued tax invoice cannot be edited or deleted.
+ليست لديك صلاحية لهذا التعديل.|You don't have permission for this change.
+أُعيد تحميل آخر نسخة محفوظة.|The last saved copy was reloaded.
 صباح الخير|Good morning
 نهارك سعيد|Good afternoon
 مساء الخير|Good evening

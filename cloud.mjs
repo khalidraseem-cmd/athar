@@ -71,6 +71,8 @@ function translateError(e){
   if(/already registered/i.test(m))return 'هذا البريد مسجل بالفعل. سجّل الدخول.';
   if(/rate limit/i.test(m))return 'محاولات كثيرة. انتظر قليلًا ثم حاول.';
   if(/Failed to fetch|NetworkError/i.test(m))return 'تعذّر الاتصال بالإنترنت.';
+  if(/invoice_locked/.test(m))return 'لا يمكن تعديل أو حذف مستخلص صدرت له فاتورة ضريبية.';
+  if(/forbidden|permission denied/i.test(m))return 'ليست لديك صلاحية لهذا التعديل.';
   return m;
 }
 
@@ -129,13 +131,13 @@ async function startOnline({makeData,remote,statusChange}){
 
 async function fetchData(){
   if(member.role==='المالك'){const {data,error}=await sb.rpc('owner_view',{ws});if(error)throw error;version=0;return data;}
-  const {data,error}=await sb.from('workspaces').select('data,version').eq('id',ws).single();
-  if(error)throw error;version=data.version;return data.data;
+  const {data,error}=await sb.rpc('staff_view',{ws});
+  if(error)throw error;version=Number(data.version);return data.data;
 }
 
 function subscribe(){
   if(member.role==='المالك')return;
-  channel=sb.channel('ws-'+ws).on('postgres_changes',{event:'UPDATE',schema:'public',table:'workspaces',filter:'id=eq.'+ws},async payload=>{
+  channel=sb.channel('ws-'+ws).on('postgres_changes',{event:'*',schema:'public',table:'workspace_pings',filter:'workspace_id=eq.'+ws},async payload=>{if(!payload.new)return;
     if(pending||payload.new.version<=version)return;
     const d=await fetchData();snapshot({data:d});onRemote(d,'تم تحديث البيانات من عضو آخر في الفريق.');
   }).subscribe();
@@ -149,6 +151,7 @@ export function save(data){
     const {data:v,error}=await sb.rpc('save_workspace',{ws,ws_data:snapshot_data,expected_version:version});
     if(error){
       if(/version_conflict/.test(error.message)){const d=await fetchData();onRemote(d,'عدّل عضو آخر البيانات في نفس الوقت، فحُمّلت أحدث نسخة. راجع تعديلك وأعده إن لزم.');}
+      else if(/invoice_locked|forbidden/.test(error.message)){const d=await fetchData();onRemote(d,'لم يُحفظ آخر تعديل: '+translateError(error)+' أُعيد تحميل آخر نسخة محفوظة.');}
       else throw error;
     }else{version=v;snapshot({data:snapshot_data});}
   }).then(()=>{pending--;setStatus(pending?'saving':'synced');},e=>{pending--;setStatus('error');console.error(e);onRemote(null,'تعذّر الحفظ على الخادم: '+translateError(e));});
