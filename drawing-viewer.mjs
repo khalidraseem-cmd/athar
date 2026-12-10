@@ -7,13 +7,13 @@ let current;
 const button=(action,label)=>`<button type="button" class="btn small" data-viewer="${action}">${label}</button>`;
 
 export function createDrawingViewer({esc,userText,openBlob}){
-  return async function open(file,load){
+  return async function open(file,load,opts={}){
     current?.close();
     const origin=document.activeElement;
     const kind=drawingKind(file.name),dialog=document.createElement('dialog');
     dialog.id='drawing-viewer';dialog.setAttribute('aria-labelledby','drawing-viewer-title');
     dialog.innerHTML=`<header class="drawing-viewer-header"><div><h2 id="drawing-viewer-title">عرض المخطط</h2><p>${userText(file.name)}</p></div><div class="actions">${button('download',openBlob?'حفظ أو فتح بتطبيق آخر':'تنزيل الأصل')}${button('close','إغلاق')}</div></header>
-      <div class="drawing-viewer-toolbar" role="toolbar" aria-label="أدوات عرض المخطط"><div class="actions">${button('out','تصغير') }<output data-zoom dir="ltr" translate="no">100%</output>${button('in','تكبير')}${button('fit','ملاءمة الشاشة')}${button('rotate','تدوير')}</div>
+      <div class="drawing-viewer-toolbar" role="toolbar" aria-label="أدوات عرض المخطط"><div class="actions">${button('out','تصغير') }<output data-zoom dir="ltr" translate="no">100%</output>${button('in','تكبير')}${button('fit','ملاءمة الشاشة')}${button('rotate','تدوير')}${opts.onPin?`<button type="button" class="btn small pin-toggle" data-viewer="pin" aria-pressed="false">📍 ملاحظة على المخطط</button>`:''}</div>
       <div class="actions" data-pages ${kind==='pdf'?'':'hidden'}>${button('prev','الصفحة السابقة')}<label>الصفحة <input data-page type="number" min="1" value="1" aria-label="رقم الصفحة"></label><span>/ <b data-total translate="no">—</b></span>${button('next','الصفحة التالية')}</div></div>
       ${kind==='dwg'?'<p class="drawing-viewer-note">معاينة DWG ثنائية الأبعاد لمساحة النموذج. قد لا تظهر بعض العناصر والخطوط والمراجع الخارجية؛ راجع PDF المعتمد أو افتح الأصل في AutoCAD للتفاصيل الكاملة.</p>':''}
       <div class="drawing-viewer-stage" tabindex="0" aria-label="مساحة المخطط"><div class="drawing-viewer-surface"><canvas hidden role="img" aria-label="معاينة المخطط"></canvas></div></div>
@@ -21,7 +21,7 @@ export function createDrawingViewer({esc,userText,openBlob}){
       <footer class="drawing-viewer-footer"><span>اسحب للتحريك، واستخدم أدوات التكبير لقراءة التفاصيل.</span><a href="${asset('NOTICE.txt')}" target="_blank" rel="noopener">تراخيص العارض</a></footer>`;
     document.body.append(dialog);dialog.showModal();
     const stage=dialog.querySelector('.drawing-viewer-stage'),canvas=dialog.querySelector('canvas'),status=dialog.querySelector('[role=status]'),toolbar=dialog.querySelector('[role=toolbar]'),pageInput=dialog.querySelector('[data-page]');
-    const state={closed:false,blob:null,pdf:null,task:null,render:null,worker:null,timer:null,image:null,urls:[],page:1,zoom:1,rotation:0,busy:false,pending:false};
+    const state={pinMode:false,closed:false,blob:null,pdf:null,task:null,render:null,worker:null,timer:null,image:null,urls:[],page:1,zoom:1,rotation:0,busy:false,pending:false};
     current=dialog;
     const say=message=>{status.textContent=t(message);};
     const controls=()=>{
@@ -61,11 +61,16 @@ export function createDrawingViewer({esc,userText,openBlob}){
             context.translate(canvas.width/2,canvas.height/2);context.rotate(rotation*Math.PI/180);
             context.scale(size.ratio*scale,size.ratio*scale);context.drawImage(state.image,-state.image.naturalWidth/2,-state.image.naturalHeight/2);
           }
-          if(!state.closed&&!state.pending){say(kind==='dwg'?'تم عرض معاينة DWG.':'المخطط جاهز.');canvas.dataset.rendered=String(page);}
+          if(!state.closed&&!state.pending){say(state.pinMode?'اضغط على مكان الملاحظة في المخطط.':kind==='dwg'?'تم عرض معاينة DWG.':'المخطط جاهز.');canvas.dataset.rendered=String(page);drawPins();}
         }catch(e){if(!state.closed&&e.name!=='RenderingCancelledException')say('تعذّر عرض المخطط. يمكنك تنزيل الأصل أو إرفاق نسخة PDF.');}
         finally{state.render=null;}
       }
       state.busy=false;controls();
+    }
+    function drawPins(){
+      const surface=canvas.parentElement;surface.querySelectorAll('.drawing-pin').forEach(n=>n.remove());
+      if(state.rotation||!opts.pins?.length)return;
+      opts.pins.filter(p=>(p.page||1)===state.page).forEach((p,i)=>{const el=document.createElement('span');el.className='drawing-pin'+(p.done?' done':'');el.textContent=String(i+1);el.title=p.label||'';el.style.left=(canvas.offsetLeft+p.x*canvas.offsetWidth)+'px';el.style.top=(canvas.offsetTop+p.y*canvas.offsetHeight)+'px';surface.append(el);});
     }
     function cleanup(){
       if(state.closed)return;state.closed=true;observer.disconnect();window.removeEventListener('hashchange',close);
@@ -84,6 +89,7 @@ export function createDrawingViewer({esc,userText,openBlob}){
         catch{say('تعذّر حفظ الملف. حاول مرة أخرى.');}return;
       }
       if(!state.pdf&&!state.image)return;
+      if(action==='pin'){state.pinMode=!state.pinMode;dialog.querySelector('[data-viewer=pin]').setAttribute('aria-pressed',String(state.pinMode));stage.classList.toggle('pin-mode',state.pinMode);say(state.pinMode?(state.rotation?'أعد المخطط لوضعه الأصلي (بدون تدوير) لإضافة ملاحظة.':'اضغط على مكان الملاحظة في المخطط.'):'المخطط جاهز.');return;}
       if(action==='in')state.zoom=clampZoom(state.zoom*1.25);
       if(action==='out')state.zoom=clampZoom(state.zoom/1.25);
       if(action==='fit'){state.zoom=1;stage.scrollTo(0,0);}
@@ -96,7 +102,14 @@ export function createDrawingViewer({esc,userText,openBlob}){
     let drag;
     stage.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse'||event.button!==0)return;drag={x:event.clientX,y:event.clientY,left:stage.scrollLeft,top:stage.scrollTop};stage.setPointerCapture(event.pointerId);});
     stage.addEventListener('pointermove',event=>{if(drag){stage.scrollLeft=drag.left+drag.x-event.clientX;stage.scrollTop=drag.top+drag.y-event.clientY;}});
-    for(const event of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(event,()=>drag=null);
+    for(const event of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(event,e=>{if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5)stage.dataset.dragged='1';drag=null;});
+    canvas.addEventListener('click',event=>{
+      if(stage.dataset.dragged){delete stage.dataset.dragged;return;}
+      if(!state.pinMode||!opts.onPin||state.rotation)return;
+      const r=canvas.getBoundingClientRect(),x=(event.clientX-r.left)/r.width,y=(event.clientY-r.top)/r.height;
+      if(x<0||x>1||y<0||y>1)return;
+      dialog.close();opts.onPin({x:Math.round(x*10000)/10000,y:Math.round(y*10000)/10000,page:state.page});
+    });
     stage.addEventListener('keydown',event=>{if(['+','=','-','0'].includes(event.key)){event.preventDefault();state.zoom=event.key==='0'?1:clampZoom(state.zoom*(event.key==='-'?.8:1.25));controls();render();}});
     async function loadImage(blob){
       const image=new Image();image.src=objectUrl(blob);await image.decode();if(state.closed)return;

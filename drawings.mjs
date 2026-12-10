@@ -47,7 +47,8 @@ export function createDrawings(api){
         d.querySelector('#confirm-remove-drawing').onclick=async()=>{try{await saveDesign('حذف مرفق مخطط',()=>{design.removedAttachments??=[];design.removedAttachments.push(file);design.attachments=design.attachments.filter(f=>f.id!==file.id);});d.close();api.refresh();api.showDesignDetail(design.id);}catch(e){api.toast(e.message);}};
       }
       if(action==='open'&&file){
-        await openDrawing(file,()=>storage.get(file));
+        const pins=(api.data().tasks||[]).filter(x=>x.pin?.designId===design.id&&x.pin?.fileId===file.id).map(x=>({...x.pin,label:x.title,done:x.status==='منجزة'}));
+        await openDrawing(file,()=>storage.get(file),{pins,onPin:api.addPin&&api.can('execution')?p=>api.addPin({...p,designId:design.id,fileId:file.id,projectId:design.projectId}):null});
       }
       if(action==='restore'&&api.can('design')){
         await saveDesign('استرجاع مرفقات المخطط',()=>{design.attachments??=[];design.attachments.push(...(design.removedAttachments||[]));design.removedAttachments=[];});api.refresh();api.showDesignDetail(design.id);

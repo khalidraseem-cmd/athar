@@ -167,7 +167,7 @@ window.addEventListener('hashchange',()=>{menuOpen=false;if($('#modal').open)$('
 $('#modal').addEventListener('click',e=>{if(e.target===$('#modal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
 if(cloudMode)cloud.hydrateImages();
 const tasks=createTasks({esc,userText,btn,field,selectField,textarea,showModal,head,empty,toast,transact,date,filters,can,visibleProjects,data:()=>data,role:()=>role,me:()=>cloudUser?.email||'',filterProject:()=>filterProject,refresh:render});tasks.setView(cloudMode?'mine':'all');
-const drawings=createDrawings({storage:cloudMode?cloud.drawingStore(drawingStorage):undefined,esc,userText,can,transact,toast,visibleProjects,showDesignDetail,data:()=>data,refresh:render});
+const drawings=createDrawings({storage:cloudMode?cloud.drawingStore(drawingStorage):undefined,addPin:pin=>{const {projectId,...rest}=pin;tasks.form(null,{kind:'عيب / ملاحظة',projectId,pin:rest});},esc,userText,can,transact,toast,visibleProjects,showDesignDetail,data:()=>data,refresh:render});
 const insights=createInsights({head,filters,kpi,money,number,userText,btn,date,badge,download,toast,projects,data:()=>data,refresh:render});
 const editor=createEditor({afterPurge:entry=>drawings.purge(entry),esc,userText,btn,field,selectField,textarea,showModal,money,date,toast,imageData,can,canReadFinance,visibleProjects,pname,transact,data:()=>data,role:()=>role,refresh:render,openNotes:pid=>{detailTab='notes';location.hash='project/'+pid;},afterDelete:k=>{filterPhase='all';filterParty='all';if(k.kind==='project'){if(filterProject===k.id)filterProject='all';if(route()[0]==='project'&&route()[1]===k.id)location.hash='projects';}}});
 render();

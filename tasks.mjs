@@ -24,7 +24,7 @@ export function createTasks(api){
   function card(t){
     const p=api.data().projects.find(p=>p.id===t.projectId),phase=p?.phases.find(ph=>ph.id===t.phaseId);
     const who=(api.data().team||[]).find(u=>(u.email||'').toLowerCase()===(t.assigneeEmail||'').toLowerCase());
-    const pin=t.pin?`<span class="small muted">📍 على مخطط: ${userText(api.data().designs.find(d=>d.id===t.pin.designId)?.title||'')}</span>`:'';
+    const pin=t.pin?`<div><button class="btn small" data-drawing="open" data-design="${esc(t.pin.designId)}" data-file="${esc(t.pin.fileId)}">📍 عرض على المخطط: ${userText(api.data().designs.find(d=>d.id===t.pin.designId)?.title||'')}</button></div>`:'';
     return `<article class="task-card ${open(t)?'':'done'} ${late(t)?'late':''}">
       <button class="task-check" data-task="toggle" data-id="${esc(t.id)}" aria-label="${open(t)?'تعليم كمنجزة':'إعادة فتح المهمة'}" ${canEdit()||mine(t)?'':'disabled'}>${open(t)?'':'✓'}</button>
       <div class="task-body">
