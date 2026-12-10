@@ -44,3 +44,6 @@ export function seed(company=0){
  designs:[{id:'d1',projectId:'p1',title:'مخططات التكييف والتهوية',discipline:'ميكانيكا',revision:2,status:'بانتظار الاعتماد',assignee:'م. عمر خالد',date:dateOffset(-2),comment:'مراجعة مسارات الدكت في الدور الأول',history:[]},{id:'d2',projectId:'p2',title:'تفاصيل الأسقف والإضاءة',discipline:'معماري',revision:3,status:'مطلوب تعديل',assignee:'م. سارة أحمد',date:dateOffset(-4),comment:'تعديل توزيع الإضاءة في الصالة',history:[]},{id:'d3',projectId:'p3',title:'مخططات القواعد والأساسات',discipline:'إنشائي',revision:1,status:'معتمد',assignee:'م. عمر خالد',date:dateOffset(-12),comment:'اعتمدت لبدء التنفيذ',history:[]}],
  team:[{id:'u1',name:'أحمد محمد',email:'ahmed@example.com',role:'مدير الشركة',status:'نشط'},{id:'u2',name:'عمر خالد',email:'omar@example.com',role:'مدير المشروع',status:'نشط'},{id:'u3',name:'سارة أحمد',email:'sara@example.com',role:'مهندس الموقع',status:'نشط'}],audit:[{id:uid(),text:'تجهيز مساحة العرض التجريبي',date:new Date().toISOString(),actor:'النظام'}]};
 }
+
+// مساحة شركة جديدة بدون بيانات تجريبية.
+export function emptyWorkspace(){return {version:1,company:{name:'شركتي',currency:'SAR',email:''},projects:[],contracts:[],claims:[],designs:[],team:[],audit:[{id:uid(),text:'إنشاء مساحة الشركة',date:new Date().toISOString(),actor:'النظام'}]};}
