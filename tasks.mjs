@@ -34,6 +34,7 @@ export function createTasks(api){
         ${t.note?`<p class="small">${userText(t.note)}</p>`:''}
         <div class="task-meta small muted"><span>${userText(p?.name||'')}${phase?' · '+userText(phase.name):''}</span><span>${who?userText(who.name):'غير مُسند'}</span><span class="${late(t)?'bad-text':''}">${t.due?(late(t)?'متأخرة منذ ':'الموعد ')+date(t.due):'بدون موعد'}</span></div>
         ${pin}
+        ${api.whatsapp&&open(t)?`<div>${api.whatsapp.button(api.whatsapp.taskText(t),'إرسال عبر واتساب')}</div>`:''}
       </div>
       ${canEdit()?`<div class="task-actions"><button class="btn small" data-task="edit" data-id="${esc(t.id)}">تعديل</button>${t.status==='جديدة'?`<button class="btn small" data-task="start" data-id="${esc(t.id)}">بدء</button>`:''}</div>`:''}
     </article>`;

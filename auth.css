@@ -111,3 +111,8 @@ hr.soft{border:0;border-top:1px solid var(--line,#e6eaeb);margin:0}
 .inv-mode{border:1px solid var(--line,#d9e0e2);border-radius:10px;padding:8px 12px;display:flex;gap:18px;flex-wrap:wrap}
 @media (max-width:600px){.inv-parties{grid-template-columns:1fr}.inv-totals{width:100%!important}}
 .invoice-doc th,.invoice-doc td{white-space:normal}.inv-lines{table-layout:fixed}.inv-lines td:first-child,.inv-lines th:first-child{width:34%}
+
+/* واتساب */
+.wa-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#128c4b!important;border-color:#bfe5cd!important}
+.wa-btn:hover{background:#e9f8ef}
+.wa-btn svg{flex:none}
