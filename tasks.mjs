@@ -5,6 +5,8 @@ import {uid,today,dateOffset} from './core.mjs';
 export const TASK_STATUS=['جديدة','قيد التنفيذ','منجزة'];
 export const TASK_KINDS=['مهمة','عيب / ملاحظة'];
 const PRIORITY=[['high','عاجلة'],['normal','عادية'],['low','منخفضة']];
+// قائمة اختيار اختيارية (selectField العامة تجعل الحقل إلزاميًا).
+const optionalSelect=(esc,label,name,options,value)=>`<label class="field">${label}<select name="${name}">${options.map(([v,t])=>`<option value="${esc(v)}" ${v===value?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
 
 export function createTasks(api){
   const {esc,userText,btn,field,selectField,textarea,showModal,head,empty,toast,transact,date}=api;
@@ -67,8 +69,8 @@ export function createTasks(api){
       field('العنوان','title','text',t.title||'',true,'maxlength="200"',true)
       +selectField('النوع','kind',TASK_KINDS,t.kind||preset.kind||'مهمة')
       +selectField('المشروع','projectId',projects.map(p=>[p.id,p.name]),pid)
-      +selectField('المرحلة','phaseId',[['','بدون مرحلة'],...phases.map(ph=>[ph.id,ph.name])],t.phaseId||'')
-      +selectField('المسؤول','assigneeEmail',[['','غير مُسند'],...members()],t.assigneeEmail||'')
+      +optionalSelect(esc,'المرحلة','phaseId',[['','بدون مرحلة'],...phases.map(ph=>[ph.id,ph.name])],t.phaseId||'')
+      +optionalSelect(esc,'المسؤول','assigneeEmail',[['','غير مُسند'],...members()],t.assigneeEmail||'')
       +field('الموعد','due','date',t.due||'',false)
       +selectField('الأولوية','priority',PRIORITY,t.priority||'normal')
       +(t.id?selectField('الحالة','status',TASK_STATUS,t.status):'')
