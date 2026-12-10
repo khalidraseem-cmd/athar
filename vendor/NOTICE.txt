@@ -1,0 +1,11 @@
+أثر — مكونات عارض المخططات
+
+PDF.js 6.5.438 — Mozilla contributors — Apache-2.0.
+License: pdf/LICENSE.txt
+Source: https://github.com/mozilla/pdf.js
+
+@mlightcad/libredwg-web 0.9.7 — MLight Lee and LibreDWG contributors — GPL-3.0.
+Used without library changes in a separate Web Worker (dwg/worker.mjs) for DWG preview.
+Source: https://github.com/mlightcad/libredwg-web
+
+@supabase/supabase-js 2.120.0 — Supabase — MIT. License: supabase-LICENSE
