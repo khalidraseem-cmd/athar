@@ -116,3 +116,6 @@ hr.soft{border:0;border-top:1px solid var(--line,#e6eaeb);margin:0}
 .wa-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#128c4b!important;border-color:#bfe5cd!important}
 .wa-btn:hover{background:#e9f8ef}
 .wa-btn svg{flex:none}
+html[data-theme=dark] .g-week{stroke:#22343e}html[data-theme=dark] .g-month{stroke:#3a5260}
+html[data-theme=dark] .g-small{fill:#8fa3ab}html[data-theme=dark] .g-link{stroke:#8fa9b1}
+html[data-theme=dark] .segmented button.active{background:#1f6f78}

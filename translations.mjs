@@ -3,6 +3,7 @@ import {ownerMessages} from './owner-messages.mjs';
 import {drawingMessages} from './drawing-messages.mjs';
 import {insightMessages} from './insight-messages.mjs';
 import {editorMessages} from './editor-messages.mjs';
+import {atharMessages} from './athar-messages.mjs';
 // UI copy only. Business records retain their original language and stored values.
 export const messages = Object.fromEntries(`
 إدارة مشاريع المقاولات|Construction Project Management
@@ -494,7 +495,7 @@ AED · د.إ|AED · UAE dirham
 EGP · ج.م|EGP · Egyptian pound
 `.trim().split('\n').map(line=>{const split=line.indexOf('|');return [line.slice(0,split),line.slice(split+1)];}));
 
-Object.assign(messages,profileMessages,ownerMessages,editorMessages,insightMessages,drawingMessages);
+Object.assign(messages,atharMessages,profileMessages,ownerMessages,editorMessages,insightMessages,drawingMessages);
 const escapeRegex=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const pattern=new RegExp('(?<![\\p{L}])(?:'+Object.keys(messages).sort((a,b)=>b.length-a.length).map(escapeRegex).join('|')+')(?![\\p{L}])','gu');
 export function translateText(text,language='ar'){

@@ -41,7 +41,7 @@ function deletionDraft(data,key){
   const entry={id:uid(),key:{...key},record:structuredClone(record),index,title:record.name||record.title||record.party||record.reference||recordLabels[key.kind],deletedAt:new Date().toISOString()};
   if(key.kind==='project'){
     entry.related={};
-    for(const field of ['contracts','claims','designs']){entry.related[field]=data[field].filter(r=>r.projectId===key.id);data[field]=data[field].filter(r=>r.projectId!==key.id);}
+    for(const field of ['contracts','claims','designs','tasks']){if(!Array.isArray(data[field]))data[field]=[];entry.related[field]=data[field].filter(r=>r.projectId===key.id);data[field]=data[field].filter(r=>r.projectId!==key.id);}
   }
   if(key.kind==='building'&&parent.phases.some(ph=>ph.building===record.name))throw Error('انقل المراحل المرتبطة إلى مبنى آخر قبل حذف المبنى.');
   if(key.kind==='phase'){
@@ -77,7 +77,7 @@ export function restoreRecord(data,trashId){
     Object.assign(parent,entry.parentBefore);
   }else{
     if(key.kind==='building'&&array.some(b=>b.name===entry.record.name))throw Error('اسم المبنى موجود بالفعل.');
-    if(key.kind==='project')for(const field of Object.keys(entry.related))if(entry.related[field].some(r=>copy[field].some(current=>current.id===r.id)))throw Error('يوجد تعارض مع سجل مرتبط.');
+    if(key.kind==='project')for(const field of Object.keys(entry.related))if(entry.related[field].some(r=>(copy[field]||=[]).some(current=>current.id===r.id)))throw Error('يوجد تعارض مع سجل مرتبط.');
     if(key.kind==='contract')validateContract(entry.record);
     if(key.kind==='claim')validateClaim(entry.record);
     array.splice(Math.min(entry.index,array.length),0,entry.record);

@@ -41,7 +41,7 @@ export const editorMessages=Object.fromEntries(`
 لتغيير المبلغ احذف الحركة وأعد تسجيلها بالقيمة الصحيحة.|To change the amount, delete this transaction and record it again with the correct value.
 تعديل السجل|Edit record
 سيُنقل السجل إلى المحذوفات ويمكن استرجاعه لاحقًا.|The record will move to Deleted records and can be restored later.
-سيُنقل المشروع مع مبانيه ومراحله وصوره، والعقود والمستخلصات والمخططات المرتبطة به.|The project will move with its buildings, phases, photos, and linked contracts, claims and drawings.
+سيُنقل المشروع مع مبانيه ومراحله وصوره، والعقود والمستخلصات والمخططات والمهام المرتبطة به.|The project will move with its buildings, phases, photos, and linked contracts, claims, drawings and tasks.
 عقود|contracts
 مستخلصات|claims
 سيُنقل العقد مع إضافاته وجدول دفعاته وسجل سداده. ستتغير المؤشرات المالية المعروضة.|The contract will move with its variations, installments and payments. Financial totals will change.

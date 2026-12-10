@@ -47,7 +47,7 @@ export function createEditor(api){
   }
   function showDelete(k){
     const {record:r}=allowed(k);let detail='سيُنقل السجل إلى المحذوفات ويمكن استرجاعه لاحقًا.';
-    if(k.kind==='project'){const d=api.data();detail=`سيُنقل المشروع مع مبانيه ومراحله وصوره، والعقود والمستخلصات والمخططات المرتبطة به. (${d.contracts.filter(c=>c.projectId===r.id).length} عقود، ${d.claims.filter(c=>c.projectId===r.id).length} مستخلصات)`;}
+    if(k.kind==='project'){const d=api.data();detail=`سيُنقل المشروع مع مبانيه ومراحله وصوره، والعقود والمستخلصات والمخططات والمهام المرتبطة به. (${d.contracts.filter(c=>c.projectId===r.id).length} عقود، ${d.claims.filter(c=>c.projectId===r.id).length} مستخلصات)`;}
     if(k.kind==='contract')detail='سيُنقل العقد مع إضافاته وجدول دفعاته وسجل سداده. ستتغير المؤشرات المالية المعروضة.';
     if(k.kind==='claim')detail='سيُنقل المستخلص مع سجل تحصيله. ستتغير المؤشرات المالية المعروضة.';
     if(k.kind==='phase')detail='سيُعاد حساب إنجاز المشروع. ستبقى صور وتحديثات المرحلة في يوميات المشروع كتحديثات عامة.';
