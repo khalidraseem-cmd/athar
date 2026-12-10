@@ -1,5 +1,36 @@
 // ترجمة واجهة الإضافات الجديدة في أثر (جانت، أوامر التغيير، الفوترة، المهام، السحابة، واتساب).
 export const atharMessages=Object.fromEntries(`
+صباح الخير|Good morning
+نهارك سعيد|Good afternoon
+مساء الخير|Good evening
+قيد المتابعة|in progress
+مشاريع|projects
+مشروع|project
+يحتاج متابعة|need follow-up
+كل المشاريع في مسارها|All projects on track
+ابدأ بإضافة أول مشروع|Start by adding your first project
+مهام لك|tasks for you
+متأخرة|overdue
+تنبيهات|alerts
+يومك|Your day
+المال|Money
+الإدارة|Admin
+خطوات البداية|Getting started
+مكتمل|Completed
+أضف أول مشروع|Add your first project
+اسم المشروع والمالك وقيمة العقد ومدته.|Project name, owner, contract value and duration.
+قسّم المشروع إلى بنود أعمال|Break the project into work items
+الكمية وسعر الوحدة والتواريخ لكل بند، ومنها يُحسب الإنجاز.|Quantity, unit price and dates for each item, used to calculate progress.
+اعتمد خط الأساس|Approve the baseline
+احفظ الخطة الأصلية لتقارن بها أي تأخير لاحق.|Save the original plan to compare any later delays against it.
+ادعُ فريقك|Invite your team
+مدير المشروع ومهندس الموقع والمالك، كلٌ بصلاحياته.|Project manager, site engineer and owner, each with their own access.
+أدخل بيانات الفوترة الضريبية|Enter tax invoicing details
+الرقم الضريبي لإصدار فواتير برمز QR.|Your VAT number for issuing QR-coded invoices.
+أصدر أول مستخلص وفاتورة|Issue your first claim and invoice
+من صفحة العقود والماليات، تبويب مستخلصات الملاك.|From Contracts & finances, Owner claims tab.
+إضافة بند|Add item
+إخفاء الخطوات|Hide steps
 ما يجب إنجازه اليوم، ومن المسؤول عنه.|What needs doing today, and who owns it.
 يتطلب فتح التطبيق اتصالًا بالإنترنت وتسجيل الدخول إلى حسابك. بياناتك تُحفظ على السحابة وتظهر على كل أجهزتك بعد تسجيل الدخول.|Opening the app requires an internet connection and signing in to your account. Your data is saved in the cloud and appears on all your devices after you sign in.
 ؟ ستتغير قيمة العقد بمقدار|? The contract value will change by
