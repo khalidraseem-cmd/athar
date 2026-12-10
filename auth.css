@@ -93,3 +93,21 @@ html[data-theme=dark] .my-tasks-strip{background:#163229;border-color:#24584a}
 .warn-text{color:#b5730c}
 hr.soft{border:0;border-top:1px solid var(--line,#e6eaeb);margin:0}
 .owner-contracts td,.owner-contracts th{white-space:nowrap}
+
+/* الفاتورة */
+.invoice-preview{border:1px solid var(--line,#d9e0e2);border-radius:12px;padding:16px;background:#fff;color:#14262c;max-height:65vh;overflow:auto}
+.invoice-doc header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1f6f78;padding-bottom:10px;gap:12px}
+.invoice-doc h1{margin:0;font-size:22px}.invoice-doc .en{margin:2px 0;color:#58727a}
+.inv-qr svg{width:120px;height:120px}
+.invoice-doc table{width:100%;border-collapse:collapse;margin:12px 0}
+.invoice-doc th,.invoice-doc td{border:1px solid #d9e0e2;padding:7px;text-align:right;font-size:14px}
+.inv-meta th,.inv-totals th{background:#f3f6f7;width:40%}
+.inv-lines thead th{background:#1f6f78;color:#fff}
+.inv-parties{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.inv-parties section{border:1px solid #d9e0e2;border-radius:8px;padding:10px}
+.inv-parties h2{font-size:14px;margin:0 0 6px;color:#1f6f78}.inv-parties p{margin:3px 0;font-size:14px}
+.inv-totals{width:60%!important;margin-inline-start:auto}
+.inv-note{color:#58727a;font-size:13px}
+.inv-mode{border:1px solid var(--line,#d9e0e2);border-radius:10px;padding:8px 12px;display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:600px){.inv-parties{grid-template-columns:1fr}.inv-totals{width:100%!important}}
+.invoice-doc th,.invoice-doc td{white-space:normal}.inv-lines{table-layout:fixed}.inv-lines td:first-child,.inv-lines th:first-child{width:34%}
