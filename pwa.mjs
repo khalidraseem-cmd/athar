@@ -28,7 +28,7 @@ export function mountMobile(){
   }
   if(page==='settings'){
     const card=document.createElement('section');card.className='panel pwa-settings-card';
-    card.innerHTML=`<div class="panel-head"><h2>التطبيق على الموبايل</h2>${phone}</div><div class="panel-body"><p>${inApp()?'أنت تستخدم نافذة التطبيق المستقلة.':'ثبّت أثر على الموبايل أو الكمبيوتر من هذا الرابط.'}</p><p class="small muted" style="margin:8px 0 16px">يتطلب فتح التطبيق اتصالًا بالإنترنت وتسجيل الدخول إلى حسابك. البيانات التجريبية تُحفظ في هذا المتصفح أو التطبيق على هذا الجهاز، وقد لا تنتقل تلقائيًا بينهما.</p><div class="actions"><button class="btn ${inApp()?'':'primary'}" data-pwa="install">${inApp()?'تعليمات التثبيت على جهاز آخر':'تثبيت التطبيق'}</button><button class="btn" data-pwa="check-update">التحقق من تحديث التطبيق</button></div><p id="pwa-update-status" class="small muted" role="status" style="margin-top:12px"></p></div>`;
+    card.innerHTML=`<div class="panel-head"><h2>التطبيق على الموبايل</h2>${phone}</div><div class="panel-body"><p>${inApp()?'أنت تستخدم نافذة التطبيق المستقلة.':'ثبّت أثر على الموبايل أو الكمبيوتر من هذا الرابط.'}</p><p class="small muted" style="margin:8px 0 16px">يتطلب فتح التطبيق اتصالًا بالإنترنت وتسجيل الدخول إلى حسابك. بياناتك تُحفظ على السحابة وتظهر على كل أجهزتك بعد تسجيل الدخول.</p><div class="actions"><button class="btn ${inApp()?'':'primary'}" data-pwa="install">${inApp()?'تعليمات التثبيت على جهاز آخر':'تثبيت التطبيق'}</button><button class="btn" data-pwa="check-update">التحقق من تحديث التطبيق</button></div><p id="pwa-update-status" class="small muted" role="status" style="margin-top:12px"></p></div>`;
     document.querySelector('.settings-grid')?.before(card);
   }
   updateConnection();
