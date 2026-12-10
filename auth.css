@@ -84,3 +84,12 @@ html[data-theme=dark] .my-tasks-strip{background:#163229;border-color:#24584a}
 [data-theme="dark"] .g-plan{fill:#29474c}
 [data-theme="dark"] .notice.warn{background:#3a2a10;color:#f5d6a3}
 @media (max-width:700px){.g-side{flex-basis:130px}.g-row .small{display:none}}
+
+/* أوامر التغيير */
+.co-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 14px}
+.co-kpi{background:var(--surface,#fff);border:1px solid var(--line,#d9e0e2);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.co-kpi span{font-size:13px;color:var(--muted,#6b7b80)}
+.co-kpi strong{font-size:18px}
+.warn-text{color:#b5730c}
+hr.soft{border:0;border-top:1px solid var(--line,#e6eaeb);margin:0}
+.owner-contracts td,.owner-contracts th{white-space:nowrap}

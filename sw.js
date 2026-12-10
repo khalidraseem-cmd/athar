@@ -4,7 +4,7 @@
  * - مكتبات vendor الكبيرة: من النسخة المحفوظة أولًا.
  * - لا يحفظ أي طلبات لخوادم Supabase (البيانات وتسجيل الدخول)؛ البيانات يحفظها التطبيق نفسه.
  */
-const RELEASE='athar-v4';
+const RELEASE='athar-v5';
 const SHELL=['/','/index.html','/manifest.webmanifest','/icon.svg','/icons/app-192.png'];
 const OFFLINE=`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اتصل بالإنترنت | أثر</title><style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f3f6f7;color:#142d35;font:16px/1.8 system-ui,Tahoma,sans-serif;text-align:center;padding:24px}button{font:inherit;border:0;background:#087d67;color:#fff;border-radius:9px;padding:12px 26px;cursor:pointer}</style></head><body><main><h1>لنعد إلى مشاريعك.</h1><p>اتصل بالإنترنت لفتح التطبيق لأول مرة على هذا الجهاز.</p><button onclick="location.reload()">إعادة المحاولة</button></main></body></html>`;
 
