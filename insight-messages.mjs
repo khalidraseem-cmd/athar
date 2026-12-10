@@ -5,8 +5,8 @@ export const insightMessages=Object.fromEntries(`
 الإنجاز بقيمة الأعمال|Progress by work value
 الإنجاز محسوب بالكميات ومرجح بقيمة الأعمال.|Progress uses completed quantities weighted by work values.
 مقارنة التدفقات الداخلة والخارجة حسب الشهر؛ التفاصيل في الجدول التالي|Monthly cash inflows and outflows; details in the following table
-مساحة شركة نسق الخاصة|Nasaq private workspace
-مساحة نسق الخاصة تحفظ بياناتها في هذا المتصفح.|Nasaq's private workspace stores its data in this browser.
+مساحة شركة أثر الخاصة|Athar private workspace
+مساحة أثر الخاصة تحفظ بياناتها في هذا المتصفح.|Athar's private workspace stores its data in this browser.
 الإنجاز والجدول الزمني|Progress & schedule
 الكاش فلو|Cash flow
 قياس الإنجاز والبرنامج الزمني|Progress measurement & schedule

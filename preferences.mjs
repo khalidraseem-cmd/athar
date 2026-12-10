@@ -1,7 +1,7 @@
 import {translateText} from './translations.mjs';
 
 const root = document.documentElement;
-const storageKey = 'muqawalat-preferences-v1';
+const storageKey = 'athar-preferences-v1';
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const originals = new WeakMap();
 const attributeOriginals = new WeakMap();
@@ -77,7 +77,7 @@ function applyPreferences(persist = true) {
   root.dataset.themePreference = theme;
   root.dataset.theme = theme === 'system' ? (systemTheme.matches ? 'dark' : 'light') : theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark() ? '#101c24' : '#142d35');
-  document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content', language === 'en' ? 'Nasaq' : 'نسق');
+  document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content', language === 'en' ? 'Athar' : 'أثر');
   document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.setAttribute('content', isDark() ? 'black-translucent' : 'default');
   refreshControls();
   localize();

@@ -1,6 +1,6 @@
 let connection;
 const db=()=>connection??=(new Promise((resolve,reject)=>{
-  const request=indexedDB.open('nasaq-drawings-v1',1);
+  const request=indexedDB.open('athar-drawings-v1',1);
   request.onupgradeneeded=()=>request.result.createObjectStore('files');
   request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);
 }));

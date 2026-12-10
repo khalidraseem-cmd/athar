@@ -1,7 +1,7 @@
 export const editorMessages=Object.fromEntries(`
-نسق|Nasaq
-تطبيق نسق|Nasaq app
-ثبّت نسق على الموبايل أو الكمبيوتر من هذا الرابط.|Install Nasaq on your phone or computer from this link.
+أثر|Athar
+تطبيق أثر|Athar app
+ثبّت أثر على الموبايل أو الكمبيوتر من هذا الرابط.|Install Athar on your phone or computer from this link.
 تعديل|Edit
 حذف|Delete
 مبنى|Building
