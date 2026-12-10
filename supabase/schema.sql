@@ -143,6 +143,12 @@ begin
   );
 end $$;
 
+-- صلاحيات الجداول للمستخدمين المسجلين (السياسات أعلاه تحدد الصفوف المسموحة)
+grant usage on schema public to authenticated;
+grant select, update, delete on public.workspaces to authenticated;
+grant select, insert, update, delete on public.workspace_members to authenticated;
+grant select, insert, update, delete on public.workspace_invites to authenticated;
+
 grant execute on function public.create_workspace(text, jsonb, text) to authenticated;
 grant execute on function public.save_workspace(uuid, jsonb, bigint) to authenticated;
 grant execute on function public.claim_invites() to authenticated;
