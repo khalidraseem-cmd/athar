@@ -161,3 +161,27 @@ revoke execute on function public.save_workspace(uuid, jsonb, bigint) from anon;
 do $$ begin
   alter publication supabase_realtime add table public.workspaces;
 exception when duplicate_object then null; end $$;
+
+-- ===== تخزين الملفات: صور الموقع والمخططات =====
+-- كل ملف مساره يبدأ بمعرّف مساحة العمل: {workspace_id}/photos/... أو {workspace_id}/drawings/...
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('athar-files', 'athar-files', false, 52428800)
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit;
+
+create or replace function public.path_workspace(path text) returns uuid
+language sql immutable as $$
+  select case when split_part(path, '/', 1) ~ '^[0-9a-f-]{36}$' then split_part(path, '/', 1)::uuid end
+$$;
+
+drop policy if exists athar_files_read on storage.objects;
+create policy athar_files_read on storage.objects for select to authenticated
+  using (bucket_id = 'athar-files' and public.member_role(public.path_workspace(name)) is not null);
+drop policy if exists athar_files_insert on storage.objects;
+create policy athar_files_insert on storage.objects for insert to authenticated
+  with check (bucket_id = 'athar-files' and public.is_staff(public.path_workspace(name)));
+drop policy if exists athar_files_update on storage.objects;
+create policy athar_files_update on storage.objects for update to authenticated
+  using (bucket_id = 'athar-files' and public.is_staff(public.path_workspace(name)));
+drop policy if exists athar_files_delete on storage.objects;
+create policy athar_files_delete on storage.objects for delete to authenticated
+  using (bucket_id = 'athar-files' and public.is_staff(public.path_workspace(name)));

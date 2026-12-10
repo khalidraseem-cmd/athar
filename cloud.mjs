@@ -156,3 +156,36 @@ export async function syncTeam(team){
 }
 
 export async function signOut(){await sb?.auth.signOut();localStorage.removeItem('athar-active-workspace');location.reload();}
+
+// ===== تخزين الملفات على السحابة (صور الموقع والمخططات) =====
+const BUCKET='athar-files';
+const urlCache=new Map();
+const safeName=n=>String(n||'file').normalize('NFKD').replace(/[^\w.\-]+/g,'_').slice(-80)||'file';
+async function upload(folder,blob,name){
+  const path=`${ws}/${folder}/${crypto.randomUUID()}-${safeName(name)}`;
+  const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:blob.type||'application/octet-stream',upsert:false});
+  if(error)throw Error('تعذّر رفع الملف: '+translateError(error));
+  return path;
+}
+export async function signedUrl(path){
+  const hit=urlCache.get(path);if(hit&&hit.until>Date.now())return hit.url;
+  const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(path,3600);
+  if(error)throw error;urlCache.set(path,{url:data.signedUrl,until:Date.now()+50*60*1000});return data.signedUrl;
+}
+// صورة موقع مضغوطة: تُرفع وتُخزَّن في البيانات كمرجع "storage:المسار".
+export async function uploadPhoto(blob){return 'storage:'+await upload('photos',blob,'photo.jpg');}
+// مخزن المخططات بنفس واجهة drawing-storage.mjs، مع قراءة الملفات القديمة المحفوظة على الجهاز.
+export function drawingStore(device){
+  return {
+    async put(file){const path=await upload('drawings',file,file.name);return {id:crypto.randomUUID(),path,name:file.name,mime:file.type||'application/octet-stream',size:file.size,storage:'cloud'};},
+    async get(file){if(file.storage!=='cloud')return device.get(file);const {data,error}=await sb.storage.from(BUCKET).download(file.path);if(error)throw Error('تعذّر تحميل الملف من السحابة.');return data;},
+    async remove(file){if(file.storage!=='cloud')return device.remove(file);await sb.storage.from(BUCKET).remove([file.path]);}
+  };
+}
+export async function removeFiles(refs){const paths=refs.filter(r=>typeof r==='string'&&r.startsWith('storage:')).map(r=>r.slice(8));if(paths.length)await sb.storage.from(BUCKET).remove(paths);}
+// يحوّل أي <img src="storage:..."> في الصفحة إلى رابط مؤقت آمن.
+export function hydrateImages(root=document){
+  const fix=img=>{const src=img.getAttribute('src')||'';if(!src.startsWith('storage:')||img.dataset.storage)return;const path=src.slice(8);img.dataset.storage=path;img.removeAttribute('src');signedUrl(path).then(u=>{img.src=u;}).catch(()=>{img.alt='تعذّر تحميل الصورة';});};
+  root.querySelectorAll('img[src^="storage:"]').forEach(fix);
+  new MutationObserver(list=>{for(const m of list){if(m.type==='attributes'&&m.target.tagName==='IMG')fix(m.target);for(const n of m.addedNodes||[])if(n.nodeType===1){if(n.tagName==='IMG')fix(n);else n.querySelectorAll?.('img[src^="storage:"]').forEach(fix);}}}).observe(root.body||root,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+}

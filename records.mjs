@@ -86,7 +86,7 @@ export function restoreRecord(data,trashId){
   }
   copy.trash.splice(index,1);Object.assign(data,copy);return key;
 }
-export function noteImages(note){return (Array.isArray(note.images)?note.images:note.image?[note.image]:[]).filter(src=>typeof src==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src));}
+export function noteImages(note){return (Array.isArray(note.images)?note.images:note.image?[note.image]:[]).filter(src=>typeof src==='string'&&(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src)||/^storage:[0-9a-f-]{36}\/photos\/[\w.\-]+$/.test(src)));}
 export function validateNote(data,values,images){
   const project=data.projects.find(p=>p.id===values.projectId);if(!project)throw Error('اختر مشروعًا متاحًا.');
   if(values.phaseId&&!project.phases.some(ph=>ph.id===values.phaseId))throw Error('المرحلة لا تتبع المشروع المحدد.');
