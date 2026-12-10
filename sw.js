@@ -1,6 +1,7 @@
 /* أثر: offline fallback only. Navigations go to the network; on failure show a small reconnect page. */
-const RELEASE='athar-v1';
+const RELEASE='athar-v2';
 const OFFLINE=`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اتصل بالإنترنت | أثر</title><style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f3f6f7;color:#142d35;font:16px/1.8 system-ui,Tahoma,sans-serif;text-align:center;padding:24px}button{font:inherit;border:0;background:#087d67;color:#fff;border-radius:9px;padding:12px 26px;cursor:pointer}</style></head><body><main><h1>لنعد إلى مشاريعك.</h1><p>اتصل بالإنترنت لفتح التطبيق.</p><button onclick="location.reload()">إعادة المحاولة</button></main></body></html>`;
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE_UPDATE')self.skipWaiting();});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||r.mode!=='navigate')return;e.respondWith(fetch(r).catch(()=>new Response(OFFLINE,{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-App-Release':RELEASE}})));});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const c of list)if('focus' in c)return c.focus();return self.clients.openWindow('/#dashboard');}));});

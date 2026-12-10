@@ -24,3 +24,7 @@
 html[data-theme=dark] .auth-card{background:#16242b;color:#e2edf0}
 html[data-theme=dark] .auth-card input:not([type=checkbox]){background:#0f1b21;border-color:#2c414b}
 html[data-theme=dark] .auth-brand strong{color:#e2edf0}
+.bell-badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d1483b;color:#fff;font-size:.7rem;font-weight:700;line-height:18px;text-align:center}
+.activity-row{display:grid;gap:2px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);margin-bottom:8px}
+.activity-row.unread{background:#eef8f4;border-color:#bfe3d4}
+html[data-theme=dark] .activity-row.unread{background:#163229;border-color:#24584a}
