@@ -28,3 +28,23 @@ html[data-theme=dark] .auth-brand strong{color:#e2edf0}
 .activity-row{display:grid;gap:2px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);margin-bottom:8px}
 .activity-row.unread{background:#eef8f4;border-color:#bfe3d4}
 html[data-theme=dark] .activity-row.unread{background:#163229;border-color:#24584a}
+/* المهام */
+.task-group{margin-bottom:22px}
+.task-group h2{font-size:1rem;margin-bottom:10px}
+.task-card{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.task-card.late{border-inline-start:4px solid #d1483b}
+.task-card.done{opacity:.65}
+.task-card.done .task-title strong{text-decoration:line-through}
+.task-check{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #9fb8bf;background:#fff;color:#fff;font-weight:700;line-height:1;margin-top:2px}
+.task-card.done .task-check{background:var(--green);border-color:var(--green)}
+.task-body{flex:1;display:grid;gap:4px;min-width:0}
+.task-title{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.task-meta{display:flex;gap:14px;flex-wrap:wrap}
+.task-actions{display:flex;gap:6px;flex-wrap:wrap}
+.bad-text{color:#ad3838}
+.my-tasks-strip{display:flex;align-items:center;gap:12px;justify-content:space-between;background:#eef8f4;border:1px solid #bfe3d4;border-radius:10px;padding:12px 16px;margin-bottom:18px}
+.my-tasks-strip svg{width:20px;height:20px;color:var(--green)}
+.my-tasks-strip span:first-of-type{flex:1}
+html[data-theme=dark] .task-card{background:#16242b}
+html[data-theme=dark] .my-tasks-strip{background:#163229;border-color:#24584a}
+@media (max-width:640px){.task-card{flex-wrap:wrap}.task-actions{width:100%;justify-content:flex-end}}
