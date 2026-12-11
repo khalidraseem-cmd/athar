@@ -58,6 +58,8 @@ function updateConnection(){
   bar.textContent='غير متصل · التعديلات الحالية تُحفظ على هذا الجهاز';
 }
 function showUpdate(){
+  // تحديث تلقائي: إن لم تكن هناك نافذة إدخال مفتوحة، طبّق التحديث وأعد التحميل فورًا حتى يرى المستخدم آخر نسخة.
+  if(registration?.waiting&&!document.querySelector('dialog[open]')){refreshOnChange=true;registration.waiting.postMessage({type:'ACTIVATE_UPDATE'});return;}
   if(document.querySelector('#pwa-update'))return;
   const update=document.createElement('div');update.id='pwa-update';update.className='pwa-update';update.setAttribute('role','status');
   update.innerHTML='<span>تحديث جديد للتطبيق جاهز.</span><button class="btn primary small" data-pwa="apply-update">تحديث الآن</button>';
@@ -95,6 +97,7 @@ if('serviceWorker' in navigator && window.isSecureContext){
       registration=await navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'});
       if(registration.waiting)showUpdate();
       registration.addEventListener('updatefound',()=>{const worker=registration.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)showUpdate();});});
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')registration.update().catch(()=>{});});
       navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshOnChange){refreshOnChange=false;location.reload();}});
     }catch{ /* Installation instructions remain available in browsers without service worker support. */ }
   })();
