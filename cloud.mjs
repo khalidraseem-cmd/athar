@@ -192,6 +192,8 @@ export async function signedUrl(path){
 }
 // صورة موقع مضغوطة: تُرفع وتُخزَّن في البيانات كمرجع "storage:المسار".
 export async function uploadPhoto(blob){return 'storage:'+await upload('photos',blob,'photo.jpg');}
+// مرفق عام (PDF أو غيره): يُرفع ويُعاد مرجعه "storage:المسار".
+export async function uploadFile(file){return {ref:'storage:'+await upload('files',file,file.name)};}
 // مخزن المخططات بنفس واجهة drawing-storage.mjs، مع قراءة الملفات القديمة المحفوظة على الجهاز.
 export function drawingStore(device){
   return {

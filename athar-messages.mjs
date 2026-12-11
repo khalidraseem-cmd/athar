@@ -287,4 +287,55 @@ export const atharMessages=Object.fromEntries(`
 الكل|All
 جديدة|New
 ينتهي|ends
+الاستفسارات واعتماد المواد|RFIs and material submittals
+الاستفسارات والاعتمادات|RFIs & submittals
+استفسار فني جديد|New RFI
+طلب اعتماد مادة|Material submittal
+استفسار فني|RFI
+اعتماد مادة|Material submittal
+استفسارات مفتوحة|Open RFIs
+مواد بانتظار الاعتماد|Materials awaiting approval
+متأخرة عن الموعد|Past due
+مواد معتمدة|Approved materials
+تحتاج إجراء|Needs action
+الاستفسارات|RFIs
+اعتماد المواد|Material submittals
+لا توجد طلبات في هذا التصنيف|No requests in this filter
+لا توجد استفسارات أو طلبات اعتماد|No RFIs or submittals yet
+سجّل أي سؤال فني على المخططات أو أي مادة تحتاج اعتماد قبل التوريد، وتابع الرد عليها هنا.|Log any technical question on the drawings or any material that needs approval before delivery, and track the response here.
+البت في الاعتماد|Decide
+إعادة تقديم|Resubmit
+إعادة التقديم|Resubmit
+المراجعات السابقة|Previous revisions
+قرار الاعتماد|Approval decision
+مطلوب الرد قبل|Response needed by
+موضوع الاستفسار|RFI subject
+المادة أو البند|Material or item
+التخصص|Discipline
+المخطط المرتبط|Linked drawing
+المورد / المصنّع|Supplier / manufacturer
+السؤال بالتفصيل|Question in detail
+المواصفات والملاحظات|Specifications and notes
+مرفقات الرد (اختياري)|Response attachments (optional)
+صور أو PDF، حتى 10 ميجابايت للملف.|Images or PDF, up to 10 MB each.
+إرسال الرد|Send response
+حفظ القرار|Save decision
+بانتظار الاعتماد|Awaiting approval
+معتمد بملاحظات|Approved as noted
+تم الرد|Answered
+مفتوح|Open
+مغلق|Closed
+مراجعة|Rev
+التقديم الأول|First submission
+قدّمه|Raised by
+من أصل|of
+متأخر، كان مطلوبًا|Overdue, was due
+مطلوب الرد|Response due
+جارٍ رفع المرفقات…|Uploading attachments…
+تم إغلاق الاستفسار.|RFI closed.
+معماري|Architectural
+إنشائي|Structural
+كهرباء|Electrical
+ميكانيكا وصحي|MEP
+تشطيبات|Finishes
 `.trim().split('\n').map(line=>{const i=line.indexOf('|');return [line.slice(0,i),line.slice(i+1)];}));
