@@ -340,4 +340,47 @@ export const atharMessages=Object.fromEntries(`
 كهرباء|Electrical
 ميكانيكا وصحي|MEP
 تشطيبات|Finishes
+الجودة والسلامة|Quality & safety
+فحص الجودة والسلامة|Quality and safety inspections
+فحص جديد|New inspection
+نماذج الفحص|Inspection templates
+فحوص الجودة|Quality inspections
+جولات السلامة|Safety walks
+نسبة المطابقة|Pass rate
+ملاحظات مفتوحة من الفحوص|Open items from inspections
+آخرها|latest
+لا توجد فحوص بعد|No inspections yet
+اختر نموذجًا جاهزًا (استلام حديد، شدات، صب، جولة سلامة…) وسجّل نتيجة كل بند. البنود غير المطابقة تتحول لملاحظات في قائمة المهام.|Pick a ready template (rebar, formwork, pour, safety walk…) and record each item's result. Failed items become snags in the task list.
+الجودة|Quality
+السلامة|Safety
+جودة|Quality
+سلامة|Safety
+النموذج|Template
+الموقع (مبنى / دور / محور)|Location (building / floor / grid)
+البنود|Items
+اختر نتيجة كل بند. «غير مطابق» يحتاج ملاحظة.|Choose a result for each item. "Fail" needs a note.
+مطابق|Pass
+غير مطابق|Fail
+لا ينطبق|N/A
+ملاحظة (اختياري)|Note (optional)
+صور (اختياري)|Photos (optional)
+إنشاء ملاحظة في قائمة المهام لكل بند غير مطابق|Create a snag in the task list for each failed item
+ملاحظات عامة|General notes
+حفظ الفحص|Save inspection
+به ملاحظات|Has issues
+عرض التقرير|View report
+طباعة|Print
+الفاحص|Inspector
+توقيع المقاول|Contractor signature
+توقيع الاستشاري|Consultant signature
+النتيجة|Result
+النماذج الجاهزة يمكن تعديلها لتناسب شركتك، أو أضف نموذجًا جديدًا.|Ready templates can be adjusted for your company, or add a new one.
+نموذج جديد|New template
+نموذج فحص جديد|New inspection template
+تعديل نموذج الفحص|Edit inspection template
+اسم النموذج|Template name
+البنود (بند في كل سطر)|Items (one per line)
+معدّل|customized
+تم حفظ الفحص.|Inspection saved.
+تم حفظ النموذج.|Template saved.
 `.trim().split('\n').map(line=>{const i=line.indexOf('|');return [line.slice(0,i),line.slice(i+1)];}));
