@@ -5,6 +5,16 @@ export const atharMessages=Object.fromEntries(`
 لا يمكن تعديل أو حذف مستخلص صدرت له فاتورة ضريبية.|A claim with an issued tax invoice cannot be edited or deleted.
 ليست لديك صلاحية لهذا التعديل.|You don't have permission for this change.
 أُعيد تحميل آخر نسخة محفوظة.|The last saved copy was reloaded.
+استيراد جدول من Excel|Import schedule from Excel
+استيراد الجدول الزمني|Import schedule
+الجدول الزمني فارغ|The schedule is empty
+أضف بنود الجدول واحدًا واحدًا بزر «إضافة بند»، أو الصق جدولك كله من Excel بزر «استيراد جدول من Excel».|Add schedule items one by one with "Add item", or paste your whole schedule from Excel with "Import schedule from Excel".
+الصق الجدول|Paste the table
+أو اختر ملف CSV|Or choose a CSV file
+استبدال بنود المشروع الحالية (بدل الإضافة إليها)|Replace the project's current items (instead of adding to them)
+استيراد|Import
+تعديل بيانات البند|Edit item details
+استيراد الجدول لمدير المشروع.|Schedule import is for the project manager.
 صباح الخير|Good morning
 نهارك سعيد|Good afternoon
 مساء الخير|Good evening
