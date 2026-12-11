@@ -37,7 +37,7 @@ function authScreen(mode='signin',message=''){
     <p class="form-error" id="auth-error" role="alert"></p>
     <button class="btn primary" type="submit">${mode==='signin'?'دخول':mode==='signup'?'إنشاء الحساب':'إرسال رابط الاستعادة'}</button>
    </form>
-   <div class="auth-links">${mode!=='signin'?'<button class="link-btn" data-auth="signin">لدي حساب، تسجيل الدخول</button>':'<button class="link-btn" data-auth="signup">إنشاء حساب جديد</button><button class="link-btn" data-auth="reset">نسيت كلمة المرور؟</button>'}</div>
+   <div class="auth-links"><a class="link-btn" href="/about">ما هو أثر؟</a>${mode!=='signin'?'<button class="link-btn" data-auth="signin">لدي حساب، تسجيل الدخول</button>':'<button class="link-btn" data-auth="signup">إنشاء حساب جديد</button><button class="link-btn" data-auth="reset">نسيت كلمة المرور؟</button>'}</div>
   </section></main>`;
 }
 

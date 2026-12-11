@@ -4,7 +4,7 @@
  * - مكتبات vendor الكبيرة: من النسخة المحفوظة أولًا.
  * - لا يحفظ أي طلبات لخوادم Supabase (البيانات وتسجيل الدخول)؛ البيانات يحفظها التطبيق نفسه.
  */
-const RELEASE='athar-v11';
+const RELEASE='athar-v12';
 const SHELL=['/','/index.html','/manifest.webmanifest','/icon.svg','/icons/app-192.png'];
 const OFFLINE=`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اتصل بالإنترنت | أثر</title><style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f3f6f7;color:#142d35;font:16px/1.8 system-ui,Tahoma,sans-serif;text-align:center;padding:24px}button{font:inherit;border:0;background:#087d67;color:#fff;border-radius:9px;padding:12px 26px;cursor:pointer}</style></head><body><main><h1>لنعد إلى مشاريعك.</h1><p>اتصل بالإنترنت لفتح التطبيق لأول مرة على هذا الجهاز.</p><button onclick="location.reload()">إعادة المحاولة</button></main></body></html>`;
 
@@ -41,6 +41,8 @@ self.addEventListener('fetch',e=>{
   if(r.method!=='GET')return;
   const url=new URL(r.url);
   if(url.origin!==self.location.origin)return;
+  // الصفحة التعريفية وملفات جوجل خارج التطبيق: من الشبكة مباشرة، ولا تُحفظ مكان صفحة التطبيق.
+  if(url.pathname.startsWith('/about')||url.pathname==='/robots.txt'||url.pathname==='/sitemap.xml'||/^\/google[\w-]+\.html$/.test(url.pathname))return;
   if(r.mode==='navigate'){
     e.respondWith(networkFirst(r,'/index.html').catch(()=>new Response(OFFLINE,{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-App-Release':RELEASE}})));
     return;
