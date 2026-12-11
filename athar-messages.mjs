@@ -15,6 +15,8 @@ export const atharMessages=Object.fromEntries(`
 استيراد|Import
 تعديل بيانات البند|Edit item details
 استيراد الجدول لمدير المشروع.|Schedule import is for the project manager.
+أضف مشروعًا أولًا|Add a project first
+الجدول الزمني يُضاف داخل كل مشروع. أنشئ المشروع، وسيفتح لك تبويب «البرنامج الزمني» مباشرة لتضيف البنود أو تستورد جدولك من Excel.|The schedule lives inside each project. Create the project and its Schedule tab opens right away so you can add items or import from Excel.
 صباح الخير|Good morning
 نهارك سعيد|Good afternoon
 مساء الخير|Good evening
