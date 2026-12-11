@@ -56,7 +56,7 @@ export function createGantt(api){
   }
 
   function page(){
-    const p=project();if(!p)return head('البرنامج الزمني','')+empty('لا توجد مشاريع','أضف مشروعًا أولًا.');
+    const p=project();if(!p)return head('البرنامج الزمني','مخطط جانت للبنود والاعتماديات، ومقارنة الخطة الحالية بخط الأساس.',api.can('project')?btn('مشروع جديد','project-form','','primary','plus'):'')+empty('أضف مشروعًا أولًا','الجدول الزمني يُضاف داخل كل مشروع. أنشئ المشروع، وسيفتح لك تبويب «البرنامج الزمني» مباشرة لتضيف البنود أو تستورد جدولك من Excel.');
     const issues=dependencyIssues(p),edit=api.can('project');
     const legend=`<div class="g-legend small"><span><i class="lg plan"></i>المخطط الحالي</span><span><i class="lg actual"></i>المنفّذ</span><span><i class="lg base"></i>خط الأساس</span><span><i class="lg late"></i>متأخر</span><span><i class="lg today"></i>اليوم</span></div>`;
     const zooms=[['day','يومي'],['week','أسبوعي'],['month','شهري']].map(([k,l])=>`<button class="${zoom===k?'active':''}" data-gantt="zoom" data-id="${k}">${l}</button>`).join('');
